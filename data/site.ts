@@ -8,8 +8,8 @@ export const siteConfig: SiteConfig = {
   url: process.env.NEXT_PUBLIC_API_URL ?? "https://harithayur.com",
   logo: "/assets/harithayur-logo.png",
   contact: {
-    whatsappNumber: "+94771234567",
-    whatsappDisplay: "+94 77 123 4567",
+    whatsappNumber: "+94703482814",
+    whatsappDisplay: "+94 70 348 2814",
     email: "info@harithayur.com",
     businessHours: "8:00 AM - 6:00 PM",
     businessDays: "Mon - Sat",

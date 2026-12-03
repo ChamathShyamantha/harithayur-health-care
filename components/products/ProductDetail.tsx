@@ -48,49 +48,57 @@ export function ProductDetail({ product }: { product: Product }) {
               />
             </Reveal>
 
-            <Reveal className="flex flex-col gap-4">
-              <h2 className="display text-2xl text-forest-deep">Key benefits</h2>
-              <ul className="flex flex-col">
-                {product.benefits.map((benefit) => (
-                  <li
-                    key={benefit}
-                    className="border-t border-sage-line py-3.5 text-sm text-text-dark"
-                  >
-                    {benefit}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+            {product.benefits.length > 0 ? (
+              <Reveal className="flex flex-col gap-4">
+                <h2 className="display text-2xl text-forest-deep">Key benefits</h2>
+                <ul className="flex flex-col">
+                  {product.benefits.map((benefit) => (
+                    <li
+                      key={benefit}
+                      className="border-t border-sage-line py-3.5 text-sm text-text-dark"
+                    >
+                      {benefit}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ) : null}
 
-            <Reveal className="flex flex-col gap-4">
-              <h2 className="display text-2xl text-forest-deep">Ingredients</h2>
-              <p className="text-sm leading-relaxed text-text-muted">
-                {product.ingredients.join(", ")}.
-              </p>
-            </Reveal>
+            {product.ingredients.length > 0 ? (
+              <Reveal className="flex flex-col gap-4">
+                <h2 className="display text-2xl text-forest-deep">Ingredients</h2>
+                <p className="text-sm leading-relaxed text-text-muted">
+                  {product.ingredients.join(", ")}.
+                </p>
+              </Reveal>
+            ) : null}
 
-            <Reveal className="flex flex-col gap-4">
-              <h2 className="display text-2xl text-forest-deep">How to use</h2>
-              <ol className="flex flex-col gap-4">
-                {product.howToUse.map((step) => (
-                  <li
-                    key={step}
-                    className="flex gap-4 border-t border-sage-line pt-3.5 text-sm text-text-dark"
-                  >
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
+            {product.howToUse.length > 0 ? (
+              <Reveal className="flex flex-col gap-4">
+                <h2 className="display text-2xl text-forest-deep">How to use</h2>
+                <ol className="flex flex-col gap-4">
+                  {product.howToUse.map((step) => (
+                    <li
+                      key={step}
+                      className="flex gap-4 border-t border-sage-line pt-3.5 text-sm text-text-dark"
+                    >
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </Reveal>
+            ) : null}
 
-            <Reveal className="rounded-soft border border-border-subtle bg-sage-deep p-7 md:p-9">
-              <h2 className="display mb-3 text-2xl text-forest-deep">
-                Ayurvedic philosophy
-              </h2>
-              <p className="text-sm leading-relaxed text-text-muted">
-                {product.philosophy}
-              </p>
-            </Reveal>
+            {product.philosophy ? (
+              <Reveal className="rounded-soft border border-border-subtle bg-sage-deep p-7 md:p-9">
+                <h2 className="display mb-3 text-2xl text-forest-deep">
+                  Ayurvedic philosophy
+                </h2>
+                <p className="text-sm leading-relaxed text-text-muted">
+                  {product.philosophy}
+                </p>
+              </Reveal>
+            ) : null}
           </div>
         </div>
       </Container>

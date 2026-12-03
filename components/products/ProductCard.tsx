@@ -94,16 +94,18 @@ export function ProductCard({
           {product.description}
         </p>
 
-        <ul className="flex flex-wrap gap-2 pt-1">
-          {product.benefits.map((benefit) => (
-            <li
-              key={benefit}
-              className="rounded-pill bg-sage-deep px-3.5 py-2 text-[0.8125rem] text-forest"
-            >
-              {benefit}
-            </li>
-          ))}
-        </ul>
+        {product.benefits.length > 0 ? (
+          <ul className="flex flex-wrap gap-2 pt-1">
+            {product.benefits.map((benefit) => (
+              <li
+                key={benefit}
+                className="rounded-pill bg-sage-deep px-3.5 py-2 text-[0.8125rem] text-forest"
+              >
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        ) : null}
 
         <div className="mt-auto pt-5">
           <WhatsAppButton
