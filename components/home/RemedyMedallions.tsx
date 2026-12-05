@@ -68,20 +68,22 @@ export function RemedyMedallions({ products }: { products: Product[] }) {
           <h3 className="display mt-4 text-2xl text-forest-deep md:text-[1.75rem]">
             <Link
               href={`/products/${product.slug}`}
-              className="focus-ring rounded-pill transition-colors duration-200 hover:text-botanical"
+              className="focus-ring -my-1.5 inline-block rounded-pill py-1.5 transition-colors duration-200 hover:text-botanical"
             >
               {product.name}
             </Link>
           </h3>
 
-          <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-text-muted">
-            {product.description}
+          <p className="mt-3 mb-6 max-w-[34ch] text-sm leading-relaxed text-text-muted">
+            {product.summary}
           </p>
 
+          {/* mt-auto: the three buttons share a baseline whatever the summary
+              length, so the row reads as one shelf. */}
           <WhatsAppButton
             label="Consult & Get a Quote"
-            message={`Hello Harithayur, I would like to consult about the ${product.name}.`}
-            className="mt-6"
+            message={`Hello Dr. Rasanjana, I would like to ask about the ${product.name}.`}
+            className="mt-auto"
           />
         </li>
       ))}

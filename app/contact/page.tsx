@@ -6,6 +6,7 @@ import { ConsultPath } from "@/components/contact/ConsultPath";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { siteConfig } from "@/data/site";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: { absolute: "Contact Harithayur | Ayurvedic Consultation" },
@@ -17,7 +18,10 @@ const contactDetails = [
   {
     label: "WhatsApp",
     value: siteConfig.contact.whatsappDisplay,
-    href: `tel:${siteConfig.contact.whatsappNumber}`,
+    // wa.me, not tel: — a number labelled WhatsApp that dials a phone call
+    // breaks the one promise the label makes.
+    href: getWhatsAppUrl(),
+    external: true,
   },
   {
     label: "Email",
@@ -27,6 +31,7 @@ const contactDetails = [
   {
     label: "Business hours",
     value: `${siteConfig.contact.businessDays}, ${siteConfig.contact.businessHours}`,
+    note: "Sri Lanka time",
   },
 ];
 
@@ -35,8 +40,8 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
-        heading="Let's begin your wellness journey."
-        description="Have a question, need guidance, or want to understand which Ayurvedic remedy is right for you?"
+        heading="Tell Dr. Rasanjana what is going on."
+        description="Describe it in your own words. She reads every message herself and replies on WhatsApp."
       />
 
       <ConsultPath />
@@ -56,6 +61,9 @@ export default function ContactPage() {
                       {item.href ? (
                         <a
                           href={item.href}
+                          {...("external" in item && item.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
                           /* A phone number is the one link on this page most
                              likely to be tapped, and at 24px it was the smallest. */
                           className="focus-ring -my-1 inline-block rounded-soft py-1 transition-colors duration-200 hover:text-botanical"
@@ -66,14 +74,17 @@ export default function ContactPage() {
                         item.value
                       )}
                     </dd>
+                    {"note" in item && item.note ? (
+                      <dd className="text-sm text-text-muted">{item.note}</dd>
+                    ) : null}
                   </div>
                 ))}
               </dl>
 
               <div className="flex flex-col items-start gap-4 border-t border-sage-line pt-8">
                 <p className="max-w-[38ch] text-sm leading-relaxed text-text-muted">
-                  If you would rather talk it through, our practitioners answer
-                  on WhatsApp during business hours.
+                  If you would rather talk it through, Dr. Rasanjana answers on
+                  WhatsApp during business hours.
                 </p>
                 <WhatsAppButton label="Consult on WhatsApp" />
               </div>

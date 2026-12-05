@@ -3,7 +3,7 @@ import { Article } from "@/types";
 export const articles: Article[] = [
   {
     slug: "understanding-your-dosha",
-    title: "Understanding Your Dosha: A Guide to Vata, Pitta, and Kapha.",
+    title: "Understanding Your Dosha: A Guide to Vata, Pitta, and Kapha",
     excerpt:
       "Discover how your unique dosha can influence health, energy, digestion and overall balance.",
     image: "/assets/blog-dosha.webp",
@@ -15,16 +15,16 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: "hela-wedakama-monsoon",
-    title: "The Healing Power of Traditional Hela Wedakama in the Monsoon Season.",
+    slug: "ayurveda-monsoon",
+    title: "Ayurveda in the Monsoon: Caring for the Body Through the Rains",
     excerpt:
-      "Explore time-honored Sri Lankan healing practices that support immunity, digestion and overall wellness during the rainy season.",
+      "How Ayurveda has long approached the rainy season: warmer food, warm oil, and a steadier daily routine.",
     image: "/assets/blog-hela-wedakama.webp",
     category: "Herbal Wisdom",
     content: [
-      "Hela Wedakama, Sri Lanka's indigenous system of traditional medicine, offers time-tested wisdom for navigating the monsoon season, when the body is most vulnerable to imbalance.",
-      "Traditional healers turn to warming herbs, root decoctions, and mindful dietary adjustments to strengthen digestion and immunity as humidity rises. Practices such as herbal steam therapy and warm oil massage are used to maintain circulation and ease seasonal fatigue.",
-      "These centuries-old remedies, rooted in Sri Lankan heritage, remain a trusted guide for supporting the body naturally through seasonal transitions.",
+      "Ayurveda has written about the seasons for as long as it has been written down. The classical texts describe the rains as the time when digestion slows and the body is most easily thrown out of balance.",
+      "The traditional response is simple: warming spices, lighter food that is cooked rather than raw, root decoctions, and warm oil massage to ease the heaviness of humid weeks. Herbal steam is used in the same spirit.",
+      "Which of these suit you depends on your own constitution and what the season is doing to it. If you would like to know, ask Dr. Rasanjana.",
     ],
   },
 ];

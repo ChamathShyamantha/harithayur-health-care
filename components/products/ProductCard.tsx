@@ -29,13 +29,13 @@ export function ProductCard({ product }: { product: Product }) {
         <h3 className="display text-3xl text-forest-deep">
           <Link
             href={href}
-            className="focus-ring rounded-pill transition-colors duration-200 hover:text-botanical"
+            className="focus-ring -my-1.5 inline-block rounded-pill py-1.5 transition-colors duration-200 hover:text-botanical"
           >
             {product.name}
           </Link>
         </h3>
-        <p className="line-clamp-3 text-base leading-relaxed text-forest">
-          {product.description}
+        <p className="text-base leading-relaxed text-forest">
+          {product.summary}
         </p>
 
         {product.benefits.length > 0 ? (
@@ -54,7 +54,7 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="mt-auto pt-5">
           <WhatsAppButton
             label="Consult & Get a Quote"
-            message={`Hello Harithayur, I would like to consult about the ${product.name}.`}
+            message={`Hello Dr. Rasanjana, I would like to ask about the ${product.name}.`}
           />
         </div>
       </div>

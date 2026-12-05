@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Enter } from "@/components/motion/Enter";
@@ -20,28 +22,34 @@ export function Hero() {
           <div className="flex flex-col items-start gap-7 lg:col-span-6">
             <Enter>
               <h1 className="display text-[clamp(2.5rem,4.6vw,4.25rem)] text-forest-deep">
-                Ancient wisdom
+                Two thousand years
                 <br />
-                for{" "}
-                <em className="pb-1 italic text-botanical">modern wellness</em>
+                of Ayurveda,{" "}
+                <em className="pb-1 whitespace-nowrap italic text-botanical">read for you</em>
               </h1>
             </Enter>
 
             <Enter delay={140}>
               <p className="max-w-[40ch] text-base leading-relaxed text-text-muted md:text-[1.0625rem]">
-                Personalized Ayurvedic care, crafted by nature and rooted in
-                centuries of healing traditions.
+                Tell Dr. Rasanjana what is going on. She reads every message
+                herself, then matches remedies and skin care to you, ground by
+                hand in Sri Lanka.
               </p>
             </Enter>
 
             <Enter delay={260}>
               <div className="flex flex-wrap items-center gap-4">
-                <Button href="/products" variant="primary">
-                  Explore Remedies
+                {/* The consultation is the product; the remedies follow from it.
+                    So the primary action opens the conversation, and the shelf is
+                    the second choice rather than the first. */}
+                <WhatsAppButton
+                  label="Consult Dr. Rasanjana"
+                  className="px-7 py-3.5"
+                  message="Hello Dr. Rasanjana, I would like advice about: "
+                />
+                <Button href="/products" variant="secondary">
+                  See the remedies
                   <ArrowRight size={15} aria-hidden />
-                </Button>
-                <Button href="/about" variant="secondary">
-                  Our Philosophy
                 </Button>
               </div>
             </Enter>
@@ -94,7 +102,7 @@ export function Hero() {
                     }}
                   >
                     <textPath href="#ring-path" startOffset="0%">
-                      Hela Wedakama · ground by hand · Sri Lanka · consultation led ·
+                      Ayurveda · ground by hand · Sri Lanka · read by one doctor ·
                     </textPath>
                   </text>
                 </g>
@@ -118,13 +126,35 @@ export function Hero() {
                 />
               </div>
 
-              {/* Badge riding the rim. */}
-              <div className="absolute bottom-[4%] left-0 flex h-24 w-24 flex-col items-center justify-center rounded-full bg-forest text-warm-white shadow-[0_14px_36px_rgba(8,33,12,0.3)] md:h-28 md:w-28">
-                <span className="display text-3xl">25+</span>
-                <span className="px-3 text-center text-[0.625rem] leading-tight text-warm-white/80">
-                  Years of practice
+              {/* The practitioner riding the rim. A second, smaller circle on the
+                  edge of the first: the dispensary through the aperture, and the
+                  person who works in it at its threshold. The name plate tucks
+                  behind the portrait so the two read as one object. */}
+              <Link
+                href="/about#practitioner"
+                className="focus-ring group absolute bottom-[3%] left-0 flex items-center rounded-pill"
+              >
+                <span className="relative z-10 block h-24 w-24 shrink-0 overflow-hidden rounded-full bg-sage-deep ring-4 ring-cream shadow-[0_14px_36px_rgba(8,33,12,0.3)] md:h-28 md:w-28">
+                  <Image
+                    src="/assets/dr-rasanjana-portrait.png"
+                    alt=""
+                    fill
+                    priority
+                    /* Rendered 2.5x so the crop lands on the face; request enough
+                       pixels for that zoom or it reads soft. */
+                    sizes="280px"
+                    className="origin-[50%_34%] scale-[2.5] object-cover object-[50%_34%] transition-transform duration-500 ease-out group-hover:scale-[2.6]"
+                  />
                 </span>
-              </div>
+                <span className="-ml-5 flex flex-col rounded-r-pill bg-forest py-2.5 pr-5 pl-8 text-warm-white shadow-[0_14px_36px_rgba(8,33,12,0.25)] md:py-3 md:pr-6">
+                  <span className="display text-lg leading-tight md:text-xl">
+                    Dr. Rasanjana Ilangkoon
+                  </span>
+                  <span className="text-xs leading-snug text-warm-white/80">
+                    BAMS, University of Kelaniya
+                  </span>
+                </span>
+              </Link>
             </div>
           </div>
         </div>

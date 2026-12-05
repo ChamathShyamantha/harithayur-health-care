@@ -43,9 +43,15 @@ export function ProductDetail({ product }: { product: Product }) {
               </p>
               <WhatsAppButton
                 label="Consult & Get a Quote"
-                message={`Hello Harithayur, I would like to consult about the ${product.name}.`}
+                message={`Hello Dr. Rasanjana, I would like to ask about the ${product.name}.`}
                 className="mt-2"
               />
+              <p className="max-w-[48ch] text-[0.8125rem] leading-relaxed text-text-muted">
+                Patch-test on your inner arm before first use. If you are
+                pregnant or already taking any medicine, Ayurvedic or
+                otherwise, tell Dr. Rasanjana first so your remedies work
+                alongside it.
+              </p>
             </Reveal>
 
             {product.benefits.length > 0 ? (
