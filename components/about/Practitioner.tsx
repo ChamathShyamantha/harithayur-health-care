@@ -53,7 +53,7 @@ export function Practitioner() {
                 face. The file in place is a flat sage panel at the right ratio. */}
             <div className="shape-arch relative aspect-3/4 w-full overflow-hidden bg-sage-deep">
               <Image
-                src="/assets/practitioner-rasanjana.webp"
+                src="/assets/dr-rasanjana-portrait.png"
                 alt="Dr. Rasanjana Ilangkoon"
                 fill
                 sizes="(min-width: 1024px) 40vw, 92vw"
