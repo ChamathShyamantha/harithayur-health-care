@@ -11,9 +11,9 @@ import { Reveal } from "@/components/motion/Reveal";
 // stem, the lotus opens and closes, the hand-heart beats. See the credential marks
 // block in globals.css for the timing, which is staggered so the four never sync.
 const credentials = [
-  { icon: Plant, motion: "mark-grow", value: "25+", label: "Years of Ayurvedic practice" },
+  { icon: Plant, motion: "mark-grow", value: "2,000", label: "Years of written Ayurveda" },
   { icon: Leaf, motion: "mark-swing", value: "100%", label: "Natural ingredients" },
-  { icon: FlowerLotus, motion: "mark-bloom", value: "Hela", label: "Wedakama lineage" },
+  { icon: FlowerLotus, motion: "mark-bloom", value: "1,000s", label: "People cared for" },
   { icon: HandHeart, motion: "mark-beat", value: "1:1", label: "Personalized consultation" },
 ];
 

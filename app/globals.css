@@ -85,6 +85,11 @@ html {
      breaks every measure the page sets in ch. */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* The turning rings (hero, dosha wheel) have rotated bounding boxes wider than
+     a phone. overflow-x: hidden on body does not contain them — the viewport
+     takes its overflow from html — so the page could be panned sideways. clip,
+     not hidden: it creates no scroll container, so sticky positioning survives. */
+  overflow-x: clip;
 }
 
 /* No background on body. In the root stacking context a block-level background
@@ -133,13 +138,18 @@ body::before {
   line-height: 1.06;
 }
 
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-botanical-ink);
+/* In a layer, not loose: unlayered CSS outranks Tailwind's utilities layer, so
+   a loose .eyebrow silently cancelled text-lichen and text-wood wherever they
+   were paired with it — the footer labels rendered dark green on forest-deep. */
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-botanical-ink);
+  }
 }
 
 /* --- The vine -------------------------------------------------------------

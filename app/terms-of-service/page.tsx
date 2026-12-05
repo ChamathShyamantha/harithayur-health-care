@@ -16,10 +16,9 @@ export default function TermsOfServicePage() {
         <Container>
           <div className="flex max-w-[68ch] flex-col gap-6 text-[0.9375rem] leading-relaxed text-text-muted">
             <p>
-              By using the {siteConfig.name} website, you agree to consult
-              our Ayurvedic experts before beginning any new remedy. Our
-              content is educational and does not replace professional
-              medical advice.
+              Content on the {siteConfig.name} website is general information
+              and is not a substitute for a personal consultation. Before
+              beginning any new remedy, consult Dr. Rasanjana.
             </p>
             <p>
               Full terms will be published here as our consultation and

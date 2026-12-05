@@ -69,7 +69,7 @@ export function Footer() {
               <span className="display text-xl text-warm-white">{siteConfig.name}</span>
             </Link>
             <p className="max-w-[30ch] text-sm leading-relaxed text-warm-white/70">
-              Ancient wisdom. Pure ingredients. Personalized wellness.
+              Ayurvedic consultation and remedies, ground by hand in Sri Lanka.
             </p>
             <div className="flex items-center gap-2 pt-1">
               {siteConfig.social.map((item) => {
@@ -81,7 +81,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="focus-ring flex h-10 w-10 items-center justify-center rounded-full border border-warm-white/20 text-warm-white/80 transition-colors duration-200 hover:border-lichen hover:text-lichen"
+                    className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-warm-white/20 text-warm-white/80 transition-colors duration-200 hover:border-lichen hover:text-lichen"
                   >
                     <Icon size={16} aria-hidden />
                   </a>
@@ -95,12 +95,12 @@ export function Footer() {
             {/* py-2 rather than a larger gap: the links keep their vertical rhythm
                 but each one carries a 36px hit area, which is a thumb target
                 rather than a 20px line of text. */}
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col">
               {footerQuickLinks.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="focus-ring inline-block rounded-pill py-2 text-sm text-warm-white/75 transition-colors duration-200 hover:text-lichen"
+                    className="focus-ring inline-flex min-h-11 items-center rounded-pill text-sm text-warm-white/75 transition-colors duration-200 hover:text-lichen"
                   >
                     {item.label}
                   </Link>
@@ -111,12 +111,12 @@ export function Footer() {
 
           <nav aria-label="Company links">
             <h2 className="eyebrow mb-6 text-lichen">Company</h2>
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col">
               {footerCompanyLinks.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="focus-ring inline-block rounded-pill py-2 text-sm text-warm-white/75 transition-colors duration-200 hover:text-lichen"
+                    className="focus-ring inline-flex min-h-11 items-center rounded-pill text-sm text-warm-white/75 transition-colors duration-200 hover:text-lichen"
                   >
                     {item.label}
                   </Link>
@@ -128,17 +128,17 @@ export function Footer() {
           <div className="flex flex-col items-start gap-4">
             <h2 className="eyebrow text-lichen">Consultation</h2>
             <p className="display text-2xl text-warm-white">
-              Talk to our Ayurvedic experts
+              Talk to Dr. Rasanjana
             </p>
             <a
               href={`tel:${siteConfig.contact.whatsappNumber}`}
-              className="focus-ring -my-1 rounded-pill py-2 text-sm text-warm-white/75 transition-colors duration-200 hover:text-lichen"
+              className="focus-ring -my-1 inline-flex min-h-11 items-center rounded-pill text-sm text-warm-white/75 transition-colors duration-200 hover:text-lichen"
             >
               {siteConfig.contact.whatsappDisplay}
             </a>
             <a
               href={`mailto:${siteConfig.contact.email}`}
-              className="focus-ring -my-1 rounded-pill py-2 text-sm text-warm-white/75 transition-colors duration-200 hover:text-lichen"
+              className="focus-ring -my-1 inline-flex min-h-11 items-center rounded-pill text-sm text-warm-white/75 transition-colors duration-200 hover:text-lichen"
             >
               {siteConfig.contact.email}
             </a>
@@ -149,20 +149,26 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-warm-white/10 py-7 text-xs text-warm-white/65 md:flex-row md:items-center md:justify-between">
-          <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
-            reserved.
-          </p>
+          <div className="flex flex-col gap-1.5">
+            <p>
+              &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
+              reserved.
+            </p>
+            <p>
+              Information on this site is general, not a diagnosis. In an
+              emergency, go to your nearest hospital.
+            </p>
+          </div>
           <div className="-my-2 flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="focus-ring rounded-pill py-2 transition-colors duration-200 hover:text-lichen"
+              className="focus-ring inline-flex min-h-11 items-center rounded-pill transition-colors duration-200 hover:text-lichen"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-of-service"
-              className="focus-ring rounded-pill py-2 transition-colors duration-200 hover:text-lichen"
+              className="focus-ring inline-flex min-h-11 items-center rounded-pill transition-colors duration-200 hover:text-lichen"
             >
               Terms of Service
             </Link>

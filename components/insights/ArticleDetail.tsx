@@ -33,7 +33,7 @@ export function ArticleDetail({ article }: { article: Article }) {
           <div className="mt-12">
             {/* The monsoon piece gets rain on its hero, because that is what the
                 article is about. Every other article gets the plain image. */}
-            {article.slug === "hela-wedakama-monsoon" ? (
+            {article.slug === "ayurveda-monsoon" ? (
               <RainyHero src={article.image} />
             ) : (
               <div className="relative aspect-16/9 w-full overflow-hidden shape-arch bg-sage-deep">
@@ -72,8 +72,13 @@ export function ArticleDetail({ article }: { article: Article }) {
               Questions about what you just read?
             </h2>
             <p className="max-w-[48ch] text-sm leading-relaxed text-text-muted">
-              Our practitioners will read your situation properly and tell you
-              what actually applies to you.
+              Dr. Rasanjana will read your situation properly and tell you what
+              actually applies to you.
+            </p>
+            <p className="max-w-[48ch] text-[0.8125rem] leading-relaxed text-text-muted">
+              This is general information, not a diagnosis. Dr. Rasanjana will
+              look at your situation before recommending anything. In an
+              emergency, go to your nearest hospital.
             </p>
             <WhatsAppButton label="Consult on WhatsApp" />
           </div>

@@ -34,7 +34,7 @@ const COMMITMENTS = [
   },
   {
     label: "Will tell you when to go elsewhere",
-    body: "Ayurveda restores balance and does not replace acute medical care. Where something needs a hospital, you will be told so.",
+    body: "Some conditions need emergency or hospital care. Where yours does, you will be told so.",
   },
 ];
 
@@ -47,10 +47,6 @@ export function Practitioner() {
       <Container>
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            {/* PLACEHOLDER — see image-prompts/20-practitioner-portrait.md, which is
-                a brief for a real photographer rather than a generation prompt. A
-                named, real practitioner must not be represented by a synthesised
-                face. The file in place is a flat sage panel at the right ratio. */}
             <div className="shape-arch relative aspect-3/4 w-full overflow-hidden bg-sage-deep">
               <Image
                 src="/assets/dr-rasanjana-portrait.png"
@@ -70,7 +66,7 @@ export function Practitioner() {
               </h2>
               <p className="flex flex-col gap-1 border-l-2 border-botanical pl-4">
                 <span className="text-[0.9375rem] leading-snug text-forest-deep">
-                  BAMS ( University of Kelaniya)
+                  BAMS (University of Kelaniya)
                 </span>
               </p>
             </Reveal>

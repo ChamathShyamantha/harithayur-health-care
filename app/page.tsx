@@ -40,8 +40,8 @@ export default function HomePage() {
         <Container className="flex flex-col gap-14 md:gap-20">
           <SectionHeading
             eyebrow="Our Remedies"
-            heading="Curated for your wellness journey"
-            description="Thoughtfully crafted formulations using the finest natural ingredients, each one made to be matched to a person rather than sold off a shelf."
+            heading="Made in small batches, matched to a person"
+            description="Ground and blended by hand, a few at a time. Each one is matched to the person asking for it rather than picked off a shelf."
           />
           <RemedyMedallions products={products} />
         </Container>
@@ -55,7 +55,7 @@ export default function HomePage() {
         <Container className="flex flex-col gap-14 md:gap-20">
           <SectionHeading
             eyebrow="Insights"
-            heading="Knowledge for a healthier you"
+            heading="Notes from the dispensary"
           />
           <InsightsGrid articles={articles} />
         </Container>

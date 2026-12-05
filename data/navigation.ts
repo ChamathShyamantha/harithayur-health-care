@@ -20,7 +20,7 @@ export const footerQuickLinks: NavigationItem[] = [
 
 export const footerCompanyLinks: NavigationItem[] = [
   { label: "Our Heritage", href: "/about#heritage" },
-  { label: "Certifications & Quality", href: "/about#heritage" },
+  { label: "The Practitioner", href: "/about#practitioner" },
   { label: "Sustainability", href: "/about#heritage" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms of Service", href: "/terms-of-service" },

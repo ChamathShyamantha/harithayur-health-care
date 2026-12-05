@@ -2,9 +2,9 @@ import { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
   name: "Harithayur",
-  tagline: "Ancient Wisdom for Modern Wellness",
+  tagline: "Ayurvedic Consultation and Remedies from Sri Lanka",
   description:
-    "Personalized Ayurvedic care, crafted by nature and rooted in centuries of healing traditions.",
+    "Ayurvedic consultation with Dr. Rasanjana Ilangkoon, and remedies and skin care ground by hand in Sri Lanka.",
   url: process.env.NEXT_PUBLIC_API_URL ?? "https://harithayur.com",
   logo: "/assets/harithayur-logo.png",
   contact: {
@@ -15,7 +15,7 @@ export const siteConfig: SiteConfig = {
     businessDays: "Mon - Sat",
   },
   whatsappDefaultMessage:
-    "Hello Harithayur, I would like to consult about your Ayurvedic remedies.",
+    "Hello Dr. Rasanjana, I would like advice about: ",
   social: [
     { label: "Instagram", href: "https://instagram.com" },
     { label: "Facebook", href: "https://facebook.com" },

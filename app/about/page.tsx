@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 const stats = [
-  { value: "25+", label: "Years of experience" },
+  { value: "BAMS", label: "University of Kelaniya" },
   { value: "100%", label: "Natural Ayurvedic approach" },
   { value: "Zero", label: "Synthetic fillers" },
-  { value: "Hela", label: "Wedakama lineage" },
+  { value: "1:1", label: "Every remedy matched to a person" },
 ];
 
 const values = [
@@ -33,8 +33,8 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About Harithayur"
-        heading="Healing the world, the natural way."
-        description="Four generations of practice, one way of working: identify the imbalance, then treat the person rather than the symptom."
+        heading="One practitioner, one workshop, herbs ground by stone."
+        description="One way of working: identify the imbalance, then treat the person rather than the symptom."
       />
 
       <section className="pb-4">
@@ -63,8 +63,8 @@ export default function AboutPage() {
             <Reveal delay={0.1} className="flex flex-col gap-5 lg:col-span-6">
               <p className="text-[0.9375rem] leading-relaxed text-text-muted">
                 Harithayur is dedicated to reviving ancient Ayurvedic knowledge
-                through carefully crafted natural wellness solutions, bridging
-                generations of healing tradition with the needs of modern living.
+                through remedies and skin care prepared by hand, carrying a
+                two-thousand-year-old tradition into the way people live now.
               </p>
               <p className="text-[0.9375rem] leading-relaxed text-text-muted">
                 Nothing leaves our workshop that a practitioner has not put their
@@ -122,12 +122,17 @@ export default function AboutPage() {
             >
               <span className="eyebrow">Our Heritage</span>
               <h2 className="display text-[clamp(2rem,3.6vw,3rem)] text-forest-deep">
-                Rooted in Sri Lankan Ayurvedic tradition
+                Two thousand years of written Ayurveda
               </h2>
               <p className="max-w-[46ch] text-[0.9375rem] leading-relaxed text-text-muted">
-                Our approach draws deeply from traditional Ayurvedic knowledge and
-                Sri Lankan heritage, honouring the indigenous practice of Hela
-                Wedakama passed down through generations of healers.
+                The Charaka Samhita set Ayurveda down in writing around two
+                thousand years ago, and it was practised long before that. Its
+                method has not changed: read the person, find what has slipped
+                out of balance, and restore it with food, routine and plants.
+              </p>
+              <p className="max-w-[46ch] text-[0.9375rem] leading-relaxed text-text-muted">
+                We practise it as it is taught today, with the herbs that grow
+                around us in Sri Lanka.
               </p>
             </Reveal>
           </div>
@@ -151,11 +156,11 @@ export default function AboutPage() {
               className="flex flex-col gap-4 border-t border-sage-line pt-8"
             >
               <h2 className="display text-[clamp(1.75rem,2.8vw,2.25rem)] text-forest-deep">
-                Natural, safe and effective wellness
+                Every ingredient accounted for
               </h2>
               <p className="max-w-[42ch] text-[0.9375rem] leading-relaxed text-text-muted">
-                To provide wellness solutions rooted in authentic Ayurvedic
-                knowledge, with every ingredient accounted for.
+                Remedies rooted in authentic Ayurvedic knowledge, with a record
+                of what went into every batch.
               </p>
             </Reveal>
           </div>

@@ -9,7 +9,7 @@ import { ConsultBand } from "@/components/home/ConsultBand";
 import { products } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: { absolute: "Harithayur Ayurvedic Remedies | Pure. Natural. Effective." },
+  title: { absolute: "Harithayur Ayurvedic Remedies | Made by Hand in Sri Lanka" },
   description:
     "Explore our curated collection of Ayurvedic remedies, thoughtfully crafted with natural ingredients. Consultation-led, never a checkout.",
 };
@@ -24,8 +24,8 @@ export default function ProductsPage() {
     <>
       <PageHeader
         heading="Our Remedies"
-        subheading="Pure. Natural. Effective."
-        description="Thoughtfully crafted formulations using the finest natural ingredients to support your wellness journey. Three at a time, so each one gets the attention it needs."
+        subheading="Made by hand, a few at a time."
+        description="Ground and blended by hand from plants grown around us. Three at a time, so each one gets the attention it needs."
       />
       {/* PLACEHOLDER ART — see image-prompts/14-remedy-shelf.md.
           The file in place is a flat sage gradient, sized correctly so the layout

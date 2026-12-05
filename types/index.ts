@@ -8,6 +8,8 @@ export interface Product {
   category: string;
   image: string;
   description: string;
+  /** One line for cards. The full description belongs to the product page. */
+  summary: string;
   benefits: string[];
   ingredients: string[];
   howToUse: string[];

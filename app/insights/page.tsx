@@ -9,7 +9,7 @@ import { articles } from "@/data/articles";
 export const metadata: Metadata = {
   title: { absolute: "Harithayur Ayurvedic Insights" },
   description:
-    "Ancient knowledge for modern wellness — writing from our practitioners on doshas, seasonal care and the Sri Lankan tradition of Hela Wedakama.",
+    "Notes from the Harithayur dispensary on doshas, seasonal care and what Ayurveda actually says.",
 };
 
 /**
@@ -23,8 +23,8 @@ export default function InsightsPage() {
       <PageHeader
         eyebrow="Insights"
         heading="Ayurvedic Insights"
-        subheading="Ancient knowledge for modern wellness."
-        description="Written by the practitioners who prepare the remedies, on what the tradition actually says rather than what it is usually sold as."
+        subheading="Notes from the dispensary."
+        description="Written where the remedies are prepared, on what the tradition actually says rather than what it is usually sold as."
       />
 
       <section className="border-b border-sage-line pb-20 md:pb-28">

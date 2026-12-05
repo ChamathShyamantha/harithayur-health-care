@@ -27,7 +27,7 @@ export function HeritageBand() {
               only ~190px tall — a flat -mt-16 there buried two thirds of it. */}
           <Reveal className="relative mx-auto -mt-10 w-[92%] rounded-plush bg-warm-white p-7 shadow-[0_20px_50px_rgba(18,59,34,0.14)] sm:-mt-16 sm:p-8 md:-mt-24 md:w-[70%] md:p-12 lg:ml-0 lg:mr-auto lg:w-[54%]">
             <p className="display text-[clamp(1.5rem,2.8vw,2.25rem)] text-forest-deep">
-              Every formulation begins the way it did four generations ago. Herbs
+              Every formulation begins the way the classical texts describe. Herbs
               are identified by hand, ground by hand, and{" "}
               {/* The full stop sits inside the annotation. Highlighter renders an
                   inline-block, which fills the line at narrow widths and left a
@@ -37,9 +37,10 @@ export function HeritageBand() {
               </Highlighter>
             </p>
             <p className="mt-6 max-w-[46ch] text-sm leading-relaxed text-text-muted">
-              Hela Wedakama is Sri Lanka&apos;s own healing tradition, older than
-              the texts that record it. We practise it as it was taught, and we
-              keep the record of what we use in every batch.
+              Ayurveda was first written down in the Charaka Samhita around two
+              thousand years ago, and practised long before that. We work from
+              it as it is taught today, and we keep the record of what we use
+              in every batch.
             </p>
           </Reveal>
         </div>
