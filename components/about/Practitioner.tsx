@@ -70,10 +70,7 @@ export function Practitioner() {
               </h2>
               <p className="flex flex-col gap-1 border-l-2 border-botanical pl-4">
                 <span className="text-[0.9375rem] leading-snug text-forest-deep">
-                  Degree in Ayurveda
-                </span>
-                <span className="text-[0.875rem] leading-snug text-text-muted">
-                  University of Kelaniya, Sri Lanka
+                  BAMS ( University of Kelaniya)
                 </span>
               </p>
             </Reveal>

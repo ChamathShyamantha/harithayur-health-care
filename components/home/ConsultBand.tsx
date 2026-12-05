@@ -40,7 +40,7 @@ export function ConsultBand() {
                 <WhatsAppButton label="Consult on WhatsApp" variant="onDark" />
                 {/* The name is the reassurance; the hours say when to expect it. */}
                 <span className="text-[0.8125rem] text-warm-white/65">
-                  Degree in Ayurveda, University of Kelaniya ·{" "}
+                  BAMS ( University of Kelaniya) ·{" "}
                   {siteConfig.contact.businessDays},{" "}
                   {siteConfig.contact.businessHours}
                 </span>
