@@ -11,7 +11,7 @@ import { RemedyMedallions } from "@/components/home/RemedyMedallions";
 import { DoshaWheel } from "@/components/home/DoshaWheel";
 import { InsightsGrid } from "@/components/insights/InsightsGrid";
 import { products } from "@/data/products";
-import { articles } from "@/data/articles";
+import { getArticles } from "@/lib/articles";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -27,7 +27,10 @@ export const metadata: Metadata = {
  * The beauty band sits with the remedies rather than after the heritage story,
  * because hair and skin is a second product range and not a second narrative.
  */
-export default function HomePage() {
+export default async function HomePage() {
+  // The two most recent pieces; the full archive lives on /insights.
+  const articles = (await getArticles("en")).slice(0, 2);
+
   return (
     <>
       <Hero />

@@ -16,13 +16,29 @@ export interface Product {
   philosophy: string;
 }
 
+/** A Portable Text block or embedded object, as Sanity stores rich text. */
+export interface RichTextNode {
+  _type: string;
+  _key?: string;
+  [key: string]: unknown;
+}
+
 export interface Article {
   slug: string;
   title: string;
   excerpt: string;
   image: string;
+  /** Describes the image; falls back to the title when absent. */
+  imageAlt?: string;
   category: string;
+  language?: "en" | "si";
+  publishedAt?: string;
+  /** Plain paragraphs, used by the local articles in data/articles.ts. */
   content?: string[];
+  /** Rich text from Sanity. Takes precedence over `content`. */
+  body?: RichTextNode[];
+  /** Slug of the same article in the other language, when linked. */
+  translationSlug?: string;
 }
 
 export interface NavigationItem {

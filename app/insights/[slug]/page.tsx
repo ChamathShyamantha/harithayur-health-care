@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { articles, getArticleBySlug } from "@/data/articles";
+import { getArticleBySlug, getArticleSlugs } from "@/lib/articles";
 import { ArticleDetail } from "@/components/insights/ArticleDetail";
 
+// Published articles are prerendered at build time. One published after the
+// build is rendered on its first visit and cached from then on.
 export async function generateStaticParams() {
-  return articles.map((article) => ({ slug: article.slug }));
+  const slugs = await getArticleSlugs("en");
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -13,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug, "en");
 
   if (!article) {
     return {};
@@ -36,7 +39,7 @@ export default async function ArticleDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug, "en");
 
   if (!article) {
     notFound();

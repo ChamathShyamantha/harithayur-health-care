@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { RainyHero } from "@/components/insights/RainyHero";
+import { ArticleBody } from "@/components/insights/ArticleBody";
 
 export function ArticleDetail({ article }: { article: Article }) {
   return (
@@ -39,7 +40,7 @@ export function ArticleDetail({ article }: { article: Article }) {
               <div className="relative aspect-16/9 w-full overflow-hidden shape-arch bg-sage-deep">
                 <Image
                   src={article.image}
-                  alt={article.title}
+                  alt={article.imageAlt ?? article.title}
                   fill
                   priority
                   sizes="100vw"
@@ -56,16 +57,20 @@ export function ArticleDetail({ article }: { article: Article }) {
             {article.excerpt}
           </p>
 
-          <div className="flex flex-col gap-6">
-            {article.content?.map((paragraph, index) => (
-              <p
-                key={index}
-                className="text-[1.0625rem] leading-[1.75] text-text-dark"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          {article.body?.length ? (
+            <ArticleBody value={article.body} />
+          ) : (
+            <div className="flex flex-col gap-6">
+              {article.content?.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="text-[1.0625rem] leading-[1.75] text-text-dark"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          )}
 
           <div className="mt-16 flex flex-col items-start gap-4 border-t border-sage-line pt-10">
             <h2 className="display text-2xl text-forest-deep">
