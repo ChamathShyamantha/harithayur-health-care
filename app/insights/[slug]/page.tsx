@@ -25,6 +25,12 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.excerpt,
+    alternates: {
+      canonical: `/insights/${slug}`,
+      languages: article.translationSlug
+        ? { en: `/insights/${slug}`, si: `/si/insights/${article.translationSlug}` }
+        : { en: `/insights/${slug}` },
+    },
     openGraph: {
       title: article.title,
       description: article.excerpt,

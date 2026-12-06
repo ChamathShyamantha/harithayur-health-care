@@ -7,21 +7,40 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { RainyHero } from "@/components/insights/RainyHero";
 import { ArticleBody } from "@/components/insights/ArticleBody";
+import { articlePath, categoryLabel, insightsLabels } from "@/lib/i18n";
 
 export function ArticleDetail({ article }: { article: Article }) {
+  const language = article.language ?? "en";
+  const t = insightsLabels[language];
+  const otherLanguage = language === "en" ? "si" : "en";
+
   return (
-    <article className="pb-20 md:pb-28">
+    <article lang={language} className="pb-20 md:pb-28">
       <Container>
         <Link
-          href="/insights"
+          href={t.basePath}
           className="focus-ring mb-10 inline-flex items-center gap-2 rounded-soft py-2 text-[0.8125rem] text-text-muted transition-colors duration-200 hover:text-botanical"
         >
           <ArrowLeft size={15} aria-hidden />
-          All insights
+          {t.allInsights}
         </Link>
 
         <Reveal className="flex flex-col items-start gap-5">
-          <span className="eyebrow">{article.category}</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="eyebrow">{categoryLabel(article.category, language)}</span>
+            {/* Only when the other version exists: a switch to a missing page
+                would be a dead end. */}
+            {article.translationSlug ? (
+              <Link
+                href={articlePath(article.translationSlug, otherLanguage)}
+                hrefLang={otherLanguage}
+                lang={otherLanguage}
+                className="focus-ring inline-flex min-h-11 items-center rounded-pill text-[0.8125rem] text-forest underline decoration-1 underline-offset-4 hover:text-botanical"
+              >
+                {t.otherLanguage}
+              </Link>
+            ) : null}
+          </div>
           {/* The measure lives on the h1, not the wrapper. `ch` resolves against the
               element's own font-size, so 20ch on a 16px wrapper was capping the
               title at roughly 190px wide. */}
@@ -73,19 +92,14 @@ export function ArticleDetail({ article }: { article: Article }) {
           )}
 
           <div className="mt-16 flex flex-col items-start gap-4 border-t border-sage-line pt-10">
-            <h2 className="display text-2xl text-forest-deep">
-              Questions about what you just read?
-            </h2>
+            <h2 className="display text-2xl text-forest-deep">{t.questionsHeading}</h2>
             <p className="max-w-[48ch] text-sm leading-relaxed text-text-muted">
-              Dr. Rasanjana will read your situation properly and tell you what
-              actually applies to you.
+              {t.questionsBody}
             </p>
             <p className="max-w-[48ch] text-[0.8125rem] leading-relaxed text-text-muted">
-              This is general information, not a diagnosis. Dr. Rasanjana will
-              look at your situation before recommending anything. In an
-              emergency, go to your nearest hospital.
+              {t.disclaimer}
             </p>
-            <WhatsAppButton label="Consult on WhatsApp" />
+            <WhatsAppButton label={t.consult} message={`${t.consultMessage}${article.title}`} />
           </div>
         </div>
       </Container>

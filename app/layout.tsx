@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Newsreader } from "next/font/google";
+import { Abhaya_Libre, Geist, Newsreader, Noto_Sans_Sinhala } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/footer/Footer";
@@ -21,6 +21,27 @@ const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
+});
+
+// Sinhala. Only the sinhala subset is loaded, and each face sits after its Latin
+// partner in the font stacks (globals.css), so Latin text never changes and the
+// browser downloads these files only on pages that contain Sinhala characters.
+// Abhaya Libre is the display voice: a calligraphic, manuscript-like Sinhala that
+// matches Newsreader's register. Its small x-height makes it too small for running
+// text, so paragraphs use Noto Sans Sinhala, the most legible Sinhala on a phone.
+const abhayaLibre = Abhaya_Libre({
+  variable: "--font-abhaya",
+  subsets: ["sinhala"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  preload: false,
+});
+
+const notoSansSinhala = Noto_Sans_Sinhala({
+  variable: "--font-noto-sinhala",
+  subsets: ["sinhala"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -48,7 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${geist.variable} h-full`}
+      className={`${newsreader.variable} ${geist.variable} ${abhayaLibre.variable} ${notoSansSinhala.variable} h-full`}
     >
       <body className="relative min-h-full flex flex-col overflow-x-hidden text-text-dark">
         <a href="#main-content" className="skip-link">

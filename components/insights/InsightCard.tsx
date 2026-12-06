@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Article } from "@/types";
+import { articlePath, categoryLabel, insightsLabels } from "@/lib/i18n";
 
 export function InsightCard({
   article,
@@ -10,11 +11,12 @@ export function InsightCard({
   article: Article;
   variant?: "default" | "lead";
 }) {
-  const href = `/insights/${article.slug}`;
+  const language = article.language ?? "en";
+  const href = articlePath(article.slug, language);
   const isLead = variant === "lead";
 
   return (
-    <article className="group flex flex-col gap-6">
+    <article lang={language} className="group flex flex-col gap-6">
       {/* Presentational: the heading link below is the single tab stop for this card.
           Lead articles get the leaf cut, the rest get an arch, so a pair never reads
           as two matching tiles. */}
@@ -37,7 +39,7 @@ export function InsightCard({
 
       <div className="flex flex-col items-start gap-4">
         <span className="eyebrow rounded-pill bg-sage-deep px-4 py-2">
-          {article.category}
+          {categoryLabel(article.category, language)}
         </span>
         <h3
           className={`display text-forest-deep ${
@@ -59,7 +61,7 @@ export function InsightCard({
           aria-hidden
           className="inline-flex items-center gap-2 rounded-pill bg-sage-deep px-5 py-2.5 text-[0.8125rem] font-semibold text-forest-deep transition-all duration-200 group-hover:gap-3 group-hover:bg-forest group-hover:text-warm-white"
         >
-          Read Article
+          {insightsLabels[language].readArticle}
           <ArrowRight size={15} />
         </span>
       </div>

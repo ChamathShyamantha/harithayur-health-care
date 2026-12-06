@@ -71,8 +71,8 @@
 }
 
 @theme inline {
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-geist), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-newsreader), var(--font-abhaya), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist), var(--font-noto-sinhala), system-ui, -apple-system, sans-serif;
 }
 
 /* No scroll-behavior: smooth here. It makes the viewport glide to a target rather
@@ -136,6 +136,20 @@ body::before {
   font-optical-sizing: auto;
   letter-spacing: -0.015em;
   line-height: 1.06;
+}
+
+/* Sinhala carries vowel signs above and below the letter, so the Latin display
+   leading collides line to line, and negative tracking breaks conjuncts apart.
+   Running text also needs more air than Latin to stay readable on a phone. */
+:lang(si) .display,
+.display:lang(si) {
+  letter-spacing: 0;
+  line-height: 1.32;
+}
+
+:lang(si) p,
+:lang(si) li {
+  line-height: 1.9;
 }
 
 /* In a layer, not loose: unlayered CSS outranks Tailwind's utilities layer, so
@@ -753,4 +767,11 @@ body::before {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Sinhala faces ship no italic, and a synthesised slant distorts the letterforms.
+   Emphasis in Sinhala stays upright; colour and weight still carry it. */
+:lang(si) em,
+:lang(si) .italic {
+  font-style: normal;
 }
