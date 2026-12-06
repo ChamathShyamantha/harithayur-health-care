@@ -126,33 +126,18 @@ export function Hero() {
                 />
               </div>
 
-              {/* The practitioner riding the rim. A second, smaller circle on the
-                  edge of the first: the dispensary through the aperture, and the
-                  person who works in it at its threshold. The name plate tucks
-                  behind the portrait so the two read as one object. */}
+              {/* The practitioner's name plate on the rim, where the dispensary
+                  meets the page: the person who works in it at its threshold.
+                  Name and degree only; a face this small read as a stamp. */}
               <Link
                 href="/about#practitioner"
-                className="focus-ring group absolute bottom-[3%] left-0 flex items-center rounded-pill"
+                className="focus-ring group absolute bottom-[4%] left-0 flex flex-col rounded-pill bg-forest px-6 py-3 text-warm-white shadow-[0_14px_36px_rgba(8,33,12,0.28)] transition-colors duration-300 hover:bg-forest-deep md:px-7 md:py-3.5"
               >
-                <span className="relative z-10 block h-24 w-24 shrink-0 overflow-hidden rounded-full bg-sage-deep ring-4 ring-cream shadow-[0_14px_36px_rgba(8,33,12,0.3)] md:h-28 md:w-28">
-                  <Image
-                    src="/assets/dr-rasanjana-portrait.png"
-                    alt=""
-                    fill
-                    priority
-                    /* Rendered 2.5x so the crop lands on the face; request enough
-                       pixels for that zoom or it reads soft. */
-                    sizes="280px"
-                    className="origin-[50%_34%] scale-[2.5] object-cover object-[50%_34%] transition-transform duration-500 ease-out group-hover:scale-[2.6]"
-                  />
+                <span className="display text-lg leading-tight md:text-xl">
+                  Dr. Rasanjana Ilangkoon
                 </span>
-                <span className="-ml-5 flex flex-col rounded-r-pill bg-forest py-2.5 pr-5 pl-8 text-warm-white shadow-[0_14px_36px_rgba(8,33,12,0.25)] md:py-3 md:pr-6">
-                  <span className="display text-lg leading-tight md:text-xl">
-                    Dr. Rasanjana Ilangkoon
-                  </span>
-                  <span className="text-xs leading-snug text-warm-white/80">
-                    BAMS, University of Kelaniya
-                  </span>
+                <span className="text-xs leading-snug text-warm-white/80">
+                  BAMS, University of Kelaniya
                 </span>
               </Link>
             </div>

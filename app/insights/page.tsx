@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { InsightsGrid } from "@/components/insights/InsightsGrid";
 import { DayRhythm } from "@/components/insights/DayRhythm";
 import { ConsultBand } from "@/components/home/ConsultBand";
-import { articles } from "@/data/articles";
+import { getArticles } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: { absolute: "Harithayur Ayurvedic Insights" },
@@ -17,7 +17,9 @@ export const metadata: Metadata = {
  * than written. A short archive would otherwise leave this page as a list of links,
  * and the day's rhythm is the thing a visitor can act on before they buy anything.
  */
-export default function InsightsPage() {
+export default async function InsightsPage() {
+  const articles = await getArticles("en");
+
   return (
     <>
       <PageHeader
